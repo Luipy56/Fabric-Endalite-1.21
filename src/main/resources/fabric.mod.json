@@ -3,13 +3,12 @@
 	"id": "endalite",
 	"version": "${version}",
 	"name": "Endalite",
-	"description": "This is an example description! Tell everyone what your mod is about!",
+	"description": "End-game ore, tools, and armor above Netherite. Found in the outer End; upgrade Netherite gear at the smithing table.",
 	"authors": [
-		"Me!"
+		"Luipy"
 	],
 	"contact": {
-		"homepage": "https://fabricmc.net/",
-		"sources": "https://github.com/FabricMC/fabric-example-mod"
+		"sources": "https://github.com/Luipy56/Fabric-Endalite-1.21"
 	},
 	"license": "CC0-1.0",
 	"icon": "assets/endalite/icon.png",
@@ -18,13 +17,13 @@
 		"main": [
 			"net.luipy.endalite.Endalite"
 		],
+		"client": [
+			"net.luipy.endalite.EndaliteClient"
+		],
 		"fabric-datagen": [
 			"net.luipy.endalite.EndaliteDataGenerator"
 		]
 	},
-	"mixins": [
-		"endalite.mixins.json"
-	],
 	"depends": {
 		"fabricloader": ">=0.16.10",
 		"minecraft": "~1.21",
@@ -32,6 +31,14 @@
 		"fabric-api": "*"
 	},
 	"suggests": {
-		"another-mod": "*"
+		"modmenu": "*",
+		"roughlyenoughitems": "*"
+	},
+	"custom": {
+		"modmenu": {
+			"links": {
+				"modmenu.github_releases": "https://github.com/Luipy56/Fabric-Endalite-1.21/releases"
+			}
+		}
 	}
 }

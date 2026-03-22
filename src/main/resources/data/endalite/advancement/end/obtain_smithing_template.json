@@ -1,0 +1,33 @@
+{
+  "parent": "minecraft:end/root",
+  "criteria": {
+    "template": {
+      "conditions": {
+        "items": [
+          {
+            "items": "endalite:endalite_upgrade_smithing_template"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.endalite.obtain_smithing_template.description"
+    },
+    "frame": "task",
+    "icon": {
+      "count": 1,
+      "id": "endalite:endalite_upgrade_smithing_template"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.endalite.obtain_smithing_template.title"
+    }
+  },
+  "requirements": [
+    ["template"]
+  ]
+}

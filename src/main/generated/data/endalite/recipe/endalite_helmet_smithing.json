@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": {
+    "item": "endalite:endalite"
+  },
+  "base": {
+    "item": "minecraft:netherite_helmet"
+  },
+  "result": {
+    "count": 1,
+    "id": "endalite:endalite_helmet"
+  },
+  "template": {
+    "item": "endalite:endalite_upgrade_smithing_template"
+  }
+}

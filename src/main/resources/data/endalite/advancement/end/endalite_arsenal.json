@@ -1,0 +1,124 @@
+{
+  "parent": "endalite:end/endalite_armor",
+  "criteria": {
+    "pickaxe": {
+      "conditions": {
+        "items": [
+          {
+            "items": "endalite:endalite_pickaxe"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "sword": {
+      "conditions": {
+        "items": [
+          {
+            "items": "endalite:endalite_sword"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "axe": {
+      "conditions": {
+        "items": [
+          {
+            "items": "endalite:endalite_axe"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "shovel": {
+      "conditions": {
+        "items": [
+          {
+            "items": "endalite:endalite_shovel"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "hoe": {
+      "conditions": {
+        "items": [
+          {
+            "items": "endalite:endalite_hoe"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "helmet": {
+      "conditions": {
+        "items": [
+          {
+            "items": "endalite:endalite_helmet"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "chestplate": {
+      "conditions": {
+        "items": [
+          {
+            "items": "endalite:endalite_chestplate"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "leggings": {
+      "conditions": {
+        "items": [
+          {
+            "items": "endalite:endalite_leggings"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "boots": {
+      "conditions": {
+        "items": [
+          {
+            "items": "endalite:endalite_boots"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.endalite.endalite_arsenal.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "endalite:endalite_sword"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.endalite.endalite_arsenal.title"
+    }
+  },
+  "requirements": [
+    ["pickaxe"],
+    ["sword"],
+    ["axe"],
+    ["shovel"],
+    ["hoe"],
+    ["helmet"],
+    ["chestplate"],
+    ["leggings"],
+    ["boots"]
+  ],
+  "rewards": {
+    "experience": 1000
+  }
+}

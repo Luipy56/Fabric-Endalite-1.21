@@ -1,0 +1,69 @@
+{
+  "parent": "endalite:end/obtain_endalite_ingot",
+  "criteria": {
+    "helmet": {
+      "conditions": {
+        "items": [
+          {
+            "items": "endalite:endalite_helmet"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "chestplate": {
+      "conditions": {
+        "items": [
+          {
+            "items": "endalite:endalite_chestplate"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "leggings": {
+      "conditions": {
+        "items": [
+          {
+            "items": "endalite:endalite_leggings"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "boots": {
+      "conditions": {
+        "items": [
+          {
+            "items": "endalite:endalite_boots"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.endalite.endalite_armor.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "endalite:endalite_chestplate"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.endalite.endalite_armor.title"
+    }
+  },
+  "requirements": [
+    ["helmet"],
+    ["chestplate"],
+    ["leggings"],
+    ["boots"]
+  ],
+  "rewards": {
+    "experience": 500
+  }
+}

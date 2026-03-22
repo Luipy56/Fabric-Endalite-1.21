@@ -1,0 +1,40 @@
+---
+description: Java patterns for Fabric 1.21 — registration, APIs, datagen, mixins
+globs: "**/*.java"
+alwaysApply: false
+---
+
+# Fabric mod Java conventions (this repo)
+
+## Registration
+
+Register blocks/items with `Registry.register(Registries.*, Identifier.of(Endalite.MOD_ID, path), instance)`. Keep `MOD_ID` and registry paths consistent with `assets/endalite` and `data/endalite`.
+
+## Initialization
+
+- Server/common startup: `ModInitializer` in `Endalite` (already wired as `main` entrypoint).
+- Client startup: `ClientModInitializer` — only runs if registered under `entrypoints.client` in `fabric.mod.json`.
+
+## Fabric API first
+
+Use Fabric API modules already on the classpath (e.g. `fabric-datagen-v1`, item group events) before adding mixins or raw vanilla hooks.
+
+## Data generation
+
+Datagen entrypoint: `EndaliteDataGenerator` → providers under `net.luipy.endalite.datagen`. Generated files belong under `src/main/generated`; regenerate with Gradle (see project skill `fabric-loom-workflow`), do not treat generated JSON as hand-edited source of truth.
+
+## Mixins
+
+- Config: optional `*.mixins.json` in `src/main/resources/` if mixins are used (`compatibilityLevel` must match Java 21).
+- Prefer `@Inject` with clear target methods; avoid broad `@Overwrite` unless necessary.
+
+## Logging
+
+Use the mod’s `Logger` (`LoggerFactory.getLogger(MOD_ID)`), not `System.out`.
+
+```java
+// Prefer
+Registry.register(Registries.ITEM, Identifier.of(Endalite.MOD_ID, "my_item"), item);
+
+// Avoid hard-coding mod id strings in many places — use MOD_ID constant
+```

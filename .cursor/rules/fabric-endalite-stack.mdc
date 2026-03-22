@@ -1,0 +1,28 @@
+---
+description: Minecraft 1.21 Fabric mod stack, versions, and docs for Endalite
+alwaysApply: true
+---
+
+# Fabric Endalite — stack and context
+
+## Versions (single source of truth)
+
+Align code and `fabric.mod.json` with `gradle.properties`: `minecraft_version`, `yarn_mappings`, `loader_version`, `fabric_version`. Java **21** (`sourceCompatibility` / `targetCompatibility` in `build.gradle`). Mod id: **`endalite`**, base package: **`net.luipy.endalite`**.
+
+## What this project uses
+
+- **Fabric Loader** — loads mods; entrypoints in `fabric.mod.json`.
+- **Fabric API** (`fabric-api`) — prefer its events and helpers (datagen, item groups, etc.) instead of duplicating vanilla hooks.
+- **Fabric Loom** (`fabric-loom` in `build.gradle`) — Gradle plugin for remapping and run configs.
+- **Yarn mappings** — deobfuscated names in source; Minecraft still ships obfuscated; trust Loom remap.
+- **Mixin** (SpongePowered) — optional bytecode patches; prefer Fabric API events and loot/recipe/datapack hooks before mixins.
+
+## Sides (client vs server)
+
+**Common** code must not reference client-only classes (rendering, keybinds, etc.). Client-only logic belongs in a class implementing `ClientModInitializer` and must be listed under `entrypoints.client` in `fabric.mod.json` (not only `main`).
+
+## References
+
+- Version pins: [Fabric develop](https://fabricmc.net/develop/)
+- Concepts and APIs: [Fabric Wiki](https://wiki.fabricmc.net/)
+- Yarn names: match the Minecraft version in `gradle.properties`.

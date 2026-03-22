@@ -1,0 +1,35 @@
+{
+  "parent": "endalite:end/find_raw_endalite",
+  "criteria": {
+    "scrap": {
+      "conditions": {
+        "items": [
+          {
+            "items": "endalite:endalite_scrap"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.endalite.obtain_endalite_scrap.description"
+    },
+    "frame": "task",
+    "icon": {
+      "count": 1,
+      "id": "endalite:endalite_scrap"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.endalite.obtain_endalite_scrap.title"
+    }
+  },
+  "requirements": [
+    [
+      "scrap"
+    ]
+  ]
+}

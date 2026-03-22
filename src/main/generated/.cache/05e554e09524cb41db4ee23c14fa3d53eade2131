@@ -1,0 +1,4 @@
+// 1.21	2026-03-22T19:55:18.262187615	Endalite/Block Loot Tables
+f4dca29b1afcf1ea53a05af984470503fc46ae03 data/endalite/loot_table/blocks/endalite_cluster.json
+91d92fee93c00475545fedd29424819d545fd422 data/endalite/loot_table/blocks/endalite_ore.json
+2ff5130d41e5fbd8afe90f318a0333df5787fe62 data/endalite/loot_table/blocks/endalite_block.json

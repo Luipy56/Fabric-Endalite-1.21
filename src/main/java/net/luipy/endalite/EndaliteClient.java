@@ -1,9 +1,12 @@
 package net.luipy.endalite;
+
 import net.fabricmc.api.ClientModInitializer;
 
-public class EndaliteClient implements ClientModInitializer{
-    @Override
-    public void onInitializeClient() {
-
-    }
+/**
+ * Client-only setup. Add model overrides or color providers here if needed.
+ */
+public class EndaliteClient implements ClientModInitializer {
+	@Override
+	public void onInitializeClient() {
+	}
 }

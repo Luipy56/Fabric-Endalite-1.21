@@ -1,0 +1,38 @@
+{
+  "parent": "endalite:end/obtain_endalite_scrap",
+  "criteria": {
+    "ingot": {
+      "conditions": {
+        "items": [
+          {
+            "items": "endalite:endalite"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.endalite.obtain_endalite_ingot.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "endalite:endalite"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.endalite.obtain_endalite_ingot.title"
+    }
+  },
+  "requirements": [
+    [
+      "ingot"
+    ]
+  ],
+  "rewards": {
+    "experience": 250
+  }
+}

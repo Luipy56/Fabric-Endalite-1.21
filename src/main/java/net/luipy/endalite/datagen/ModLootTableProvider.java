@@ -10,15 +10,14 @@ import java.util.concurrent.CompletableFuture;
 
 public class ModLootTableProvider extends FabricBlockLootTableProvider {
 
-    public ModLootTableProvider(FabricDataOutput dataOutput, CompletableFuture<RegistryWrapper.WrapperLookup> registryLookup) {
-        super(dataOutput, registryLookup);
-    }
+	public ModLootTableProvider(FabricDataOutput dataOutput, CompletableFuture<RegistryWrapper.WrapperLookup> registryLookup) {
+		super(dataOutput, registryLookup);
+	}
 
-    @Override
-    public void generate() {
-        addDrop(ModBlocks.ENDALITE_BLOCK);
-        addDrop(ModBlocks.ENDALITE_CLUSTER);
-
-        addDrop(ModBlocks.ENDALITE_ORE, oreDrops(ModBlocks.ENDALITE_ORE, ModItems.ENDALITE_NUGGET));
-    }
+	@Override
+	public void generate() {
+		addDrop(ModBlocks.ENDALITE_BLOCK);
+		addDrop(ModBlocks.ENDALITE_ORE, oreDrops(ModBlocks.ENDALITE_ORE, ModItems.RAW_ENDALITE));
+		addDrop(ModBlocks.ENDALITE_CLUSTER, oreDrops(ModBlocks.ENDALITE_CLUSTER, ModItems.RAW_ENDALITE));
+	}
 }

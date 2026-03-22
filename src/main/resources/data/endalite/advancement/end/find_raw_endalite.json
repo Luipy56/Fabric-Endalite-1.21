@@ -1,0 +1,36 @@
+{
+  "parent": "minecraft:end/root",
+  "criteria": {
+    "raw": {
+      "conditions": {
+        "items": [
+          {
+            "items": "endalite:raw_endalite"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.endalite.find_raw_endalite.description"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "count": 1,
+      "id": "endalite:raw_endalite"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.endalite.find_raw_endalite.title"
+    }
+  },
+  "requirements": [
+    [
+      "raw"
+    ]
+  ]
+}

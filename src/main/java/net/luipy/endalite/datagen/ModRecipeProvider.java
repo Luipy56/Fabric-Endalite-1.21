@@ -6,10 +6,12 @@ import net.luipy.endalite.Endalite;
 import net.luipy.endalite.block.ModBlocks;
 import net.luipy.endalite.item.ModItems;
 import net.minecraft.data.server.recipe.RecipeExporter;
-import net.minecraft.data.server.recipe.ShapedRecipeJsonBuilder;
+import net.minecraft.data.server.recipe.RecipeProvider;
+import net.minecraft.data.server.recipe.ShapelessRecipeJsonBuilder;
+import net.minecraft.data.server.recipe.SmithingTransformRecipeJsonBuilder;
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemConvertible;
 import net.minecraft.item.Items;
-import net.minecraft.item.MinecartItem;
 import net.minecraft.recipe.Ingredient;
 import net.minecraft.recipe.book.RecipeCategory;
 import net.minecraft.registry.RegistryWrapper;
@@ -19,38 +21,52 @@ import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
 public class ModRecipeProvider extends FabricRecipeProvider {
-    public ModRecipeProvider(FabricDataOutput output, CompletableFuture<RegistryWrapper.WrapperLookup> registriesFuture) {
-        super(output, registriesFuture);
-    }
+	public ModRecipeProvider(FabricDataOutput output, CompletableFuture<RegistryWrapper.WrapperLookup> registriesFuture) {
+		super(output, registriesFuture);
+	}
 
-    @Override
-    public void generate(RecipeExporter exporter) {
-        //Compactador
-        offerReversibleCompactingRecipes(exporter, RecipeCategory.BUILDING_BLOCKS, ModItems.ENDALITE, RecipeCategory.DECORATIONS, ModBlocks.ENDALITE_BLOCK);
+	@Override
+	public void generate(RecipeExporter exporter) {
+		offerReversibleCompactingRecipes(
+				exporter,
+				RecipeCategory.BUILDING_BLOCKS,
+				ModItems.ENDALITE,
+				RecipeCategory.DECORATIONS,
+				ModBlocks.ENDALITE_BLOCK.asItem());
 
-        List<ItemConvertible> ENDALITE_SMELTABLES = List.of(ModItems.RAW_ENDALITE, ModBlocks.ENDALITE_ORE);//TODO: NO necesita lista
-        offerSmelting(exporter, ENDALITE_SMELTABLES, RecipeCategory.MISC, ModItems.ENDALITE_NUGGET, 3f, 600, "endalite");
-        offerBlasting(exporter, ENDALITE_SMELTABLES, RecipeCategory.MISC, ModItems.ENDALITE_NUGGET, 3f, 300, "endalite");
+		List<ItemConvertible> smeltables = List.of(ModItems.RAW_ENDALITE, ModBlocks.ENDALITE_ORE.asItem());
+		offerSmelting(exporter, smeltables, RecipeCategory.MISC, ModItems.ENDALITE_SCRAP, 2.0F, 200, "endalite");
+		offerBlasting(exporter, smeltables, RecipeCategory.MISC, ModItems.ENDALITE_SCRAP, 2.0F, 100, "endalite");
 
-        offerSmelting(exporter, List.of(ModBlocks.ENDALITE_CLUSTER), RecipeCategory.MISC, ModItems.ENDALITE_CHUNK, 3f, 600, "endalite");
-        offerBlasting(exporter, List.of(ModBlocks.ENDALITE_CLUSTER), RecipeCategory.MISC, ModItems.ENDALITE_CHUNK, 3f, 300, "endalite");
+		ShapelessRecipeJsonBuilder.create(RecipeCategory.MISC, ModItems.ENDALITE)
+				.input(ModItems.ENDALITE_SCRAP, 4)
+				.input(Items.GOLD_INGOT, 4)
+				.criterion(hasItem(ModItems.ENDALITE_SCRAP), conditionsFromItem(ModItems.ENDALITE_SCRAP))
+				.criterion(hasItem(Items.GOLD_INGOT), conditionsFromItem(Items.GOLD_INGOT))
+				.offerTo(exporter, Identifier.of(Endalite.MOD_ID, "endalite_ingot_from_scrap"));
 
-        ShapedRecipeJsonBuilder.create(RecipeCategory.MISC, ModItems.ENDALITE)
-                .pattern("NNN")
-                .pattern("NEE")
-                .pattern("EE ")
-                .input('E', ModItems.ENDALITE_CHUNK)
-//                .input('A', Items.AIR)
-                .input('N', Items.NETHERITE_INGOT)
-                .criterion(hasItem(ModItems.ENDALITE_CHUNK), conditionsFromItem(ModItems.ENDALITE_CHUNK))
-                .offerTo(exporter, Identifier.of(Endalite.MOD_ID, "endalite_from_recipe")); //Importante para crafter secundarios
+		RecipeProvider.offerSmithingTemplateCopyingRecipe(
+				exporter, ModItems.ENDALITE_UPGRADE_SMITHING_TEMPLATE, Items.END_STONE);
 
-        ShapedRecipeJsonBuilder.create(RecipeCategory.MISC, ModItems.ENDALITE_CHUNK)
-                .pattern("NNN")
-                .pattern("NNN")
-                .pattern("NNN")
-                .input('N', ModItems.ENDALITE_NUGGET)
-                .criterion(hasItem(ModItems.ENDALITE_NUGGET), conditionsFromItem(ModItems.ENDALITE_NUGGET))
-                .offerTo(exporter, Identifier.of(Endalite.MOD_ID, "endalite_from_nugget"));
-    }
+		offerEndaliteUpgrade(exporter, Items.NETHERITE_SWORD, RecipeCategory.COMBAT, ModItems.ENDALITE_SWORD);
+		offerEndaliteUpgrade(exporter, Items.NETHERITE_SHOVEL, RecipeCategory.TOOLS, ModItems.ENDALITE_SHOVEL);
+		offerEndaliteUpgrade(exporter, Items.NETHERITE_PICKAXE, RecipeCategory.TOOLS, ModItems.ENDALITE_PICKAXE);
+		offerEndaliteUpgrade(exporter, Items.NETHERITE_AXE, RecipeCategory.TOOLS, ModItems.ENDALITE_AXE);
+		offerEndaliteUpgrade(exporter, Items.NETHERITE_HOE, RecipeCategory.TOOLS, ModItems.ENDALITE_HOE);
+		offerEndaliteUpgrade(exporter, Items.NETHERITE_HELMET, RecipeCategory.COMBAT, ModItems.ENDALITE_HELMET);
+		offerEndaliteUpgrade(exporter, Items.NETHERITE_CHESTPLATE, RecipeCategory.COMBAT, ModItems.ENDALITE_CHESTPLATE);
+		offerEndaliteUpgrade(exporter, Items.NETHERITE_LEGGINGS, RecipeCategory.COMBAT, ModItems.ENDALITE_LEGGINGS);
+		offerEndaliteUpgrade(exporter, Items.NETHERITE_BOOTS, RecipeCategory.COMBAT, ModItems.ENDALITE_BOOTS);
+	}
+
+	private void offerEndaliteUpgrade(RecipeExporter exporter, Item base, RecipeCategory category, Item result) {
+		SmithingTransformRecipeJsonBuilder.create(
+						Ingredient.ofItems(ModItems.ENDALITE_UPGRADE_SMITHING_TEMPLATE),
+						Ingredient.ofItems(base),
+						Ingredient.ofItems(ModItems.ENDALITE),
+						category,
+						result)
+				.criterion(hasItem(ModItems.ENDALITE), conditionsFromItem(ModItems.ENDALITE))
+				.offerTo(exporter, Identifier.of(Endalite.MOD_ID, RecipeProvider.getItemPath(result) + "_smithing"));
+	}
 }

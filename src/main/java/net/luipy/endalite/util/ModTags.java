@@ -12,19 +12,19 @@ public class ModTags {
     public static class Blocks {
 
         public static final TagKey<Block> NEEDS_ENDALITE_TOOL = createTag("needs_endalite_tool");
-        public static final TagKey<Block> INCORRECT_FOR_NEEDS_ENDALITE_TOOL = createTag("incorrect_for_needs_endalite_tool");
+        /** Blocks mined incorrectly with Endalite-tier tools (usually empty; mirrors vanilla inverse tags). */
+        public static final TagKey<Block> INCORRECT_FOR_ENDALITE_TOOLS = createTag("incorrect_for_endalite_tools");
 
-
-        private  static TagKey<Block> createTag(String name){
+        private static TagKey<Block> createTag(String name) {
             return TagKey.of(RegistryKeys.BLOCK, Identifier.of(Endalite.MOD_ID, name));
         }
     }
 
     public static class Items {
-        // EJEMPLO public static final TagKey<Item> TRANSFORMABLE_ITEMS = createTag("transformable_items");
 
+        public static final TagKey<Item> ENDALITE_INGOTS = createTag("endalite_ingots");
 
-        private  static TagKey<Item> createTag(String name){
+        private static TagKey<Item> createTag(String name) {
             return TagKey.of(RegistryKeys.ITEM, Identifier.of(Endalite.MOD_ID, name));
         }
     }

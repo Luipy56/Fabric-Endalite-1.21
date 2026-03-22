@@ -1,0 +1,25 @@
+---
+description: fabric.mod.json, mixins JSON, data pack and asset paths for Endalite
+globs: "src/main/resources/**/*"
+alwaysApply: false
+---
+
+# Resources and JSON (Fabric)
+
+## `fabric.mod.json`
+
+- **`id`**: `endalite` — must match namespace in `Identifier.of` and resource paths.
+- **`entrypoints.main`**: common initializer (`net.luipy.endalite.Endalite`).
+- **`entrypoints.fabric-datagen`**: `EndaliteDataGenerator` for `runDatagen`.
+- **`entrypoints.client`**: add `net.luipy.endalite.EndaliteClient` when using `ClientModInitializer`.
+- **`depends`**: keep `minecraft`, `fabricloader`, `java`, `fabric-api` aligned with `gradle.properties`.
+- **`mixins`**: optional; list JSON configs only if the mod ships mixins (this project may omit the key).
+
+## Data and assets
+
+- Namespace **`endalite`** under `data/endalite/` (recipes, loot tables, tags, advancements) and `assets/endalite/` (models, blockstates, textures, lang).
+- Vanilla tag paths under `data/minecraft/tags/...` only when intentionally extending vanilla tags.
+
+## Mixins config
+
+If mixins are added later, use a `*.mixins.json` with `compatibilityLevel` `JAVA_21` and register it under `mixins` in `fabric.mod.json`.

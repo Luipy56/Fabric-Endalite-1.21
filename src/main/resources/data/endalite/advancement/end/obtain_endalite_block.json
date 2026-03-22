@@ -1,0 +1,36 @@
+{
+  "parent": "endalite:end/obtain_endalite_ingot",
+  "criteria": {
+    "block": {
+      "conditions": {
+        "items": [
+          {
+            "items": "endalite:endalite_block"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.endalite.obtain_endalite_block.description"
+    },
+    "frame": "task",
+    "icon": {
+      "count": 1,
+      "id": "endalite:endalite_block"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.endalite.obtain_endalite_block.title"
+    }
+  },
+  "requirements": [
+    ["block"]
+  ],
+  "rewards": {
+    "experience": 50
+  }
+}

@@ -2,19 +2,23 @@ package net.luipy.endalite.datagen;
 
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider;
+import net.luipy.endalite.item.ModItems;
+import net.luipy.endalite.util.ModTags;
 import net.minecraft.registry.RegistryWrapper;
+import net.minecraft.registry.tag.ItemTags;
 
 import java.util.concurrent.CompletableFuture;
-//TODO
+
 public class ModItemTagProvider extends FabricTagProvider.ItemTagProvider {
 
+	public ModItemTagProvider(FabricDataOutput output, CompletableFuture<RegistryWrapper.WrapperLookup> completableFuture) {
+		super(output, completableFuture);
+	}
 
-    public ModItemTagProvider(FabricDataOutput output, CompletableFuture<RegistryWrapper.WrapperLookup> completableFuture) {
-        super(output, completableFuture);
-    }
+	@Override
+	protected void configure(RegistryWrapper.WrapperLookup wrapperLookup) {
+		getOrCreateTagBuilder(ModTags.Items.ENDALITE_INGOTS).add(ModItems.ENDALITE);
 
-    @Override
-    protected void configure(RegistryWrapper.WrapperLookup wrapperLookup) {
-        //getOrCreateTagBuilder(ModTags.Item...)
-    }
+		getOrCreateTagBuilder(ItemTags.BEACON_PAYMENT_ITEMS).add(ModItems.ENDALITE);
+	}
 }

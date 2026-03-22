@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 100,
+  "experience": 2.0,
+  "group": "endalite",
+  "ingredient": {
+    "item": "endalite:endalite_ore"
+  },
+  "result": {
+    "id": "endalite:endalite_scrap"
+  }
+}
